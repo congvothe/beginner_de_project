@@ -2,11 +2,11 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.55.0"
+      version = "~> 4.16"
     }
     redshift = {
       source  = "brainly/redshift"
-      version = "1.7.0"
+      version = "1.0.2"
     }
   }
 

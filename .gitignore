@@ -44,12 +44,8 @@ __MACOSX
 *.pem
 
 ###### TERRAFORM IGNORE
-# Project Terraform directory
-/terraform/
-
 # Local .terraform directories
 **/.terraform/*
-
 
 # .tfstate files
 *.tfstate
@@ -84,4 +80,3 @@ override.tf.json
 terraform.rc
 Footer
 
-**/docs/**
