@@ -6,14 +6,14 @@ Build a local, Docker-based batch data pipeline that moves retail transactions f
 
 ## Documentation
 
-Read these documents in order:
+The detailed implementation notes are kept locally under `docs/`, which is intentionally excluded from Git by `.gitignore`. They are not included in a fresh clone. If you have the original local workspace, read them in this order:
 
-1. [Coding guide](docs/CODING_GUIDE.md): what to write, file by file, and how to approach each milestone.
-2. [Data contracts](docs/DATA_CONTRACTS.md): schemas, identities, validation rules, and a small fixture with expected results.
-3. [Test plan](docs/TEST_PLAN.md): assertions, rerun checks, failure recovery, and end-to-end evidence.
-4. [Local review](docs/LOCAL_REVIEW.md): observed Docker results and defects in the reference implementation.
+1. `docs/CODING_GUIDE.md`: file responsibilities, interfaces, and implementation steps.
+2. `docs/DATA_CONTRACTS.md`: schemas, identities, validation rules, and fixture expectations.
+3. `docs/TEST_PLAN.md`: assertions, rerun checks, failure recovery, and evidence.
+4. `docs/LOCAL_REVIEW.md`: observed Docker results and defects in the reference implementation.
 
-The [original upstream README](docs/upstream/README.md) is preserved for historical reference. Its setup instructions describe the AWS project, not the new local design.
+An archived upstream README is also kept locally at `docs/upstream/README.md`. For the published AWS reference project, see the [upstream repository](https://github.com/josephmachado/beginner_de_project). Its setup instructions describe the AWS project, not the new local design.
 
 ## Business questions
 
@@ -76,7 +76,7 @@ This is not CDC or incremental source extraction. Event-date pushdown and late-a
 
 ## Available data
 
-`data.zip` exists in the current working directory but is **not tracked by Git**. A fresh clone needs a separately supplied archive path and checksum verification before seeding.
+`data.zip` is available in the original local workspace but is **not tracked by Git**. A fresh clone needs a separately supplied archive path and checksum verification before seeding.
 
 | Archive member | Data rows | Role |
 |---|---:|---|
@@ -93,7 +93,7 @@ Observed cases in the current retail file:
 - 4,796 descriptions contain commas and require proper CSV parsing.
 - Sample dates use strings such as `12/1/2010 8:26`; confirm the month/day/year format across the file instead of relying on host locale.
 
-Container startup must not delete or download datasets. Data preparation is a separate explicit operation. Develop against the small fixture in [Data contracts](docs/DATA_CONTRACTS.md) before processing the full archive.
+Container startup must not delete or download datasets. Data preparation is a separate explicit operation. Create a small fixture with explicit expected results before processing the full archive. The unpublished local data-contract notes specify the fixture used during planning.
 
 ## Core contracts
 
@@ -107,7 +107,7 @@ Container startup must not delete or download datasets. Data preparation is a se
 - Publish a requested date's facts, marts, and database publication record in one database transaction.
 - Aggregate each fact to the target grain before combining facts.
 
-Detailed types, rejection rules, identities, and expected totals live in [Data contracts](docs/DATA_CONTRACTS.md).
+Detailed types, rejection rules, identities, and expected totals are specified in the unpublished local `docs/DATA_CONTRACTS.md` notes.
 
 ## Implementation milestones
 
@@ -121,7 +121,7 @@ Detailed types, rejection rules, identities, and expected totals live in [Data c
 | 5. Airflow | Orchestrate already-working CLI stages with explicit dates and retries | Manual date, two-day replay, and fail/retry produce the same committed results |
 | 6. BI and E2E | Metabase dashboard and fixture-based CI | Dashboard matches SQL; source-to-Gold replay is reproducible |
 
-Start with milestones 0 and 1. See the [coding guide](docs/CODING_GUIDE.md) for specific files, interfaces, and checkpoints.
+Start with milestones 0 and 1: establish the Docker foundation, define a small fixture, and implement the raw source before adding the remaining stages. Additional file-level guidance is available in the unpublished local coding notes.
 
 ## Proposed command interface
 
